@@ -32,7 +32,7 @@ export default function MobileShell({ children }) {
         </div>
 
         {/* Main Scrollable Content */}
-        <main className="flex-1 overflow-y-auto no-scrollbar relative">{children}</main>
+        <main className="flex-1 overflow-y-auto no-scrollbar">{children}</main>
 
         {/* Toast Notification (CH7 System Feedback) */}
         {toast && (

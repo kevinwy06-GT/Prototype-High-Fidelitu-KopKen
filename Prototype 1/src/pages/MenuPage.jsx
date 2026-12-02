@@ -141,7 +141,7 @@ export default function MenuPage() {
 
       {/* Floating Cart Bar */}
       {totalCartItems > 0 && (
-        <div className="fixed sm:absolute bottom-20 left-4 right-4 z-20">
+        <div className="absolute bottom-24 left-4 right-4 z-20">
           <button
             onClick={() => setCartOpen(true)}
             className="w-full min-h-[52px] px-4 rounded-2xl bg-[#2B1B17] text-white shadow-lg flex items-center justify-between"
