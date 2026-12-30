@@ -2,7 +2,7 @@ name: Deploy Kopi Kenangan Prototypes to GitHub Pages
 
 on:
   push:
-    branches: ["main"]
+    branches: ["main", "fix/usability-testing-redesign"]
   workflow_dispatch:
 
 permissions:
@@ -18,31 +18,54 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout Before UT (main)
         uses: actions/checkout@v4
+        with:
+          ref: main
+          path: before
+
+      - name: Checkout After UT (fix/usability-testing-redesign)
+        uses: actions/checkout@v4
+        with:
+          ref: fix/usability-testing-redesign
+          path: after
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: "20"
 
-      - name: Build Prototype 1
-        working-directory: Prototype 1
+      - name: Build Before UT — Prototype 1
+        working-directory: before/Prototype 1
         run: |
           npm ci
           npm run build
 
-      - name: Build Prototype 2
-        working-directory: Prototype 2
+      - name: Build Before UT — Prototype 2
+        working-directory: before/Prototype 2
+        run: |
+          npm ci
+          npm run build
+
+      - name: Build After UT (v2) — Prototype 1
+        working-directory: after/Prototype 1
+        run: |
+          npm ci
+          npm run build
+
+      - name: Build After UT (v2) — Prototype 2
+        working-directory: after/Prototype 2
         run: |
           npm ci
           npm run build
 
       - name: Assemble Pages artifact
         run: |
-          mkdir -p _site/prototype-1 _site/prototype-2
-          cp -r "Prototype 1/dist/"* _site/prototype-1/
-          cp -r "Prototype 2/dist/"* _site/prototype-2/
+          mkdir -p _site/prototype-1 _site/prototype-2 _site/v2/prototype-1 _site/v2/prototype-2
+          cp -r "before/Prototype 1/dist/"* _site/prototype-1/
+          cp -r "before/Prototype 2/dist/"* _site/prototype-2/
+          cp -r "after/Prototype 1/dist/"* _site/v2/prototype-1/
+          cp -r "after/Prototype 2/dist/"* _site/v2/prototype-2/
           cat << 'EOF' > _site/index.html
           <!doctype html>
           <html lang="id">
@@ -51,22 +74,30 @@ jobs:
               <meta name="viewport" content="width=device-width, initial-scale=1.0" />
               <title>Kopi Kenangan — High-Fidelity Prototypes (Kelompok 9)</title>
               <style>
-                body { font-family: system-ui, -apple-system, sans-serif; background: #FAF7F2; color: #2B1B17; margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
-                .card { background: #fff; border: 1px solid #E7DFD5; border-radius: 24px; padding: 28px; max-width: 440px; width: 100%; box-shadow: 0 16px 40px rgba(43,27,23,0.08); }
-                h1 { font-size: 20px; margin: 0 0 8px; }
-                p { font-size: 14px; color: #6B5A53; margin: 0 0 20px; line-height: 1.5; }
-                a { display: block; text-decoration: none; padding: 14px 18px; border-radius: 14px; font-weight: 700; font-size: 14px; margin-bottom: 12px; }
-                .p1 { background: #2B1B17; color: #FAF7F2; }
-                .p2 { background: #C83228; color: #fff; }
+                body { font-family: system-ui, -apple-system, sans-serif; background: #FDF9F5; color: #3B2314; margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+                .card { background: #fff; border: 1px solid #EAE0D5; border-radius: 24px; padding: 28px; max-width: 460px; width: 100%; box-shadow: 0 16px 40px rgba(59,35,20,0.08); }
+                h1 { font-size: 20px; margin: 0 0 6px; }
+                h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: #7A6355; margin: 20px 0 10px; }
+                p { font-size: 14px; color: #7A6355; margin: 0 0 16px; line-height: 1.5; }
+                a { display: block; text-decoration: none; padding: 14px 18px; border-radius: 14px; font-weight: 700; font-size: 14px; margin-bottom: 10px; }
+                .v2b { background: #3B2314; color: #FDF9F5; }
+                .v2a { background: #C83228; color: #fff; }
+                .old { background: #F5EFE8; color: #3B2314; border: 1px solid #EAE0D5; }
                 span { display: block; font-size: 12px; font-weight: 400; opacity: 0.85; margin-top: 4px; }
               </style>
             </head>
             <body>
               <div class="card">
-                <h1>Prototype Kopi Kenangan</h1>
-                <p>Pilih salah satu prototype di bawah ini untuk memulai sesi Usability Testing:</p>
-                <a class="p1" href="./prototype-1/">Prototype 1 — Express Hub (M3)<span>5 Tab Navigasi • Warm Espresso &amp; Cream • Bottom Sheets</span></a>
-                <a class="p2" href="./prototype-2/">Prototype 2 — Minimalist Guided Flow (HIG)<span>3 Tab Navigasi • Direct-to-Menu • Full-Screen Customizer</span></a>
+                <h1>Prototype Kopi Kenangan (Kelompok 9)</h1>
+                <p>Pilih versi prototype yang ingin dibuka:</p>
+
+                <h2>Versi Perbaikan (After Usability Testing)</h2>
+                <a class="v2b" href="./v2/prototype-2/">Prototype B (Final Terpilih) — Minimalist Flow v2<span>Tema cokelat kopi • Auto-apply voucher • QR &amp; Status layar penuh</span></a>
+                <a class="v2a" href="./v2/prototype-1/">Prototype A — Express Hub v2<span>Aturan promo 1/1 • Nav bawah stabil • Beranda ringkas • Bahasa Indonesia</span></a>
+
+                <h2>Versi Awal (Before UT — Dokumentasi)</h2>
+                <a class="old" href="./prototype-1/">Prototype A — Versi Awal (Before UT)<span>Versi yang diuji pada sesi Usability Testing 3 Des 2026</span></a>
+                <a class="old" href="./prototype-2/">Prototype B — Versi Awal (Before UT)<span>Versi yang diuji pada sesi Usability Testing 3 Des 2026</span></a>
               </div>
             </body>
           </html>
