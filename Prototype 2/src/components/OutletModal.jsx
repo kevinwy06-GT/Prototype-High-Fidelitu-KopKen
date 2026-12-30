@@ -10,16 +10,16 @@ export default function OutletModal() {
   if (!outletModalOpen) return null
 
   return (
-    <div className="absolute inset-0 z-50 bg-white flex flex-col animate-slide-up">
-      <div className="px-4 py-3.5 border-b border-[#E5E7EB] flex items-center justify-between">
+    <div className="absolute inset-0 z-50 bg-[#FDF9F5] flex flex-col animate-slide-up">
+      <div className="px-4 py-3.5 bg-[#3B2314] text-[#FDF9F5] flex items-center justify-between">
         <div>
-          <h2 className="text-base font-extrabold text-[#141414]">Pilih Gerai</h2>
-          <p className="text-xs text-[#6B7280]">Diurutkan berdasarkan jarak GPS terdekat</p>
+          <h2 className="text-base font-extrabold">Pilih Gerai</h2>
+          <p className="text-xs text-[#E5D3C2]">Diurutkan berdasarkan jarak GPS terdekat</p>
         </div>
         <button
           onClick={() => setOutletModalOpen(false)}
           aria-label="Tutup"
-          className="w-11 h-11 rounded-full bg-[#F3F4F6] flex items-center justify-center text-[#141414]"
+          className="w-11 h-11 rounded-full bg-white/15 flex items-center justify-center text-white"
         >
           <X className="w-5 h-5" />
         </button>
@@ -39,8 +39,8 @@ export default function OutletModal() {
           return (
             <div
               key={outlet.id}
-              className={`rounded-2xl border-2 transition-all ${
-                isSelected ? 'border-[#141414] bg-[#FAFAFA]' : 'border-[#E5E7EB] bg-white'
+              className={`rounded-2xl border-2 transition-all bg-white ${
+                isSelected ? 'border-[#3B2314]' : 'border-[#EAE0D5]'
               }`}
             >
             <button
@@ -54,20 +54,20 @@ export default function OutletModal() {
               <div className="flex items-start justify-between gap-2">
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="font-bold text-sm text-[#141414]">{outlet.name}</span>
+                    <span className="font-bold text-sm text-[#3B2314]">{outlet.name}</span>
                     {outlet.isNearest && (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#141414] text-white text-[10px] font-bold">
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#3B2314] text-white text-[10px] font-bold">
                         <Navigation className="w-2.5 h-2.5" /> Terdekat
                       </span>
                     )}
                   </div>
-                  <p className="text-xs text-[#6B7280] mt-1 flex items-center gap-1">
+                  <p className="text-xs text-[#7A6355] mt-1 flex items-center gap-1">
                     <MapPin className="w-3.5 h-3.5 shrink-0" />
                     {outlet.area}
                   </p>
                 </div>
                 {isSelected && (
-                  <span className="w-6 h-6 rounded-full bg-[#141414] text-white flex items-center justify-center shrink-0">
+                  <span className="w-6 h-6 rounded-full bg-[#3B2314] text-white flex items-center justify-center shrink-0">
                     <Check className="w-3.5 h-3.5" strokeWidth={3} />
                   </span>
                 )}
@@ -100,9 +100,9 @@ export default function OutletModal() {
             {space && (
               <button
                 onClick={() => setCameraOutletId(outlet.id)}
-                className="mx-4 mb-4 w-[calc(100%-2rem)] min-h-[44px] rounded-full bg-[#F3F4F6] text-[#141414] text-xs font-bold flex items-center justify-center gap-1.5 active:scale-[0.99] transition-transform"
+                className="mx-4 mb-4 w-[calc(100%-2rem)] min-h-[44px] rounded-full bg-[#FDF9F5] border border-[#DFD2C3] text-[#3B2314] text-xs font-bold flex items-center justify-center gap-1.5 active:scale-[0.99] transition-transform"
               >
-                <Video className="w-4 h-4 text-[#D62828]" />
+                <Video className="w-4 h-4 text-[#C83228]" />
                 Lihat kamera {space.type === 'parking' ? 'parkir' : 'meja'}
               </button>
             )}

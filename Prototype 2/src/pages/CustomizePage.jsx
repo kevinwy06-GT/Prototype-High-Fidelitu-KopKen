@@ -78,7 +78,7 @@ export default function CustomizePage() {
   }
 
   return (
-    <div className="absolute inset-0 z-40 bg-white flex flex-col animate-slide-up">
+    <div className="absolute inset-0 z-40 bg-[#FDF9F5] flex flex-col animate-slide-up">
       {/* Dedicated Full-Screen Hero Image + Back Button */}
       <div className="relative h-48 shrink-0 bg-[#F3F4F6]">
         <img
@@ -124,11 +124,11 @@ export default function CustomizePage() {
                       key={s.id}
                       onClick={() => setSizeId(s.id)}
                       className={`min-h-[52px] px-4 py-3 rounded-2xl border-2 text-left transition-all ${
-                        active ? 'border-[#141414] bg-[#141414] text-white' : 'border-[#E5E7EB] bg-white text-[#141414]'
+                        active ? 'border-[#3B2314] bg-[#3B2314] text-white' : 'border-[#EAE0D5] bg-white text-[#3B2314]'
                       }`}
                     >
                       <p className="text-xs font-bold">{s.label}</p>
-                      <p className={`text-[11px] tabular-nums mt-0.5 ${active ? 'text-[#D1D5DB]' : 'text-[#6B7280]'}`}>
+                      <p className={`text-[11px] tabular-nums mt-0.5 ${active ? 'text-[#E5D3C2]' : 'text-[#7A6355]'}`}>
                         {s.priceDelta > 0 ? `+${formatRp(s.priceDelta)}` : 'Harga dasar'}
                       </p>
                     </button>
@@ -151,7 +151,7 @@ export default function CustomizePage() {
                       key={opt.id}
                       onClick={() => setIceId(opt.id)}
                       className={`min-h-[44px] px-4 rounded-full text-xs font-bold border-2 transition-all ${
-                        active ? 'border-[#141414] bg-[#141414] text-white' : 'border-[#E5E7EB] bg-white text-[#374151]'
+                        active ? 'border-[#6F4529] bg-[#6F4529] text-white' : 'border-[#EAE0D5] bg-white text-[#6F4529]'
                       }`}
                     >
                       {opt.label}
@@ -164,8 +164,8 @@ export default function CustomizePage() {
             {/* Step 3: Sugar */}
             <section className="space-y-2.5">
               <div className="flex items-center justify-between">
-                <h2 className="text-sm font-extrabold text-[#141414]">3. Tingkat Kemanisan</h2>
-                <span className="text-[11px] font-semibold text-[#6B7280]">Pilih 1</span>
+                <h2 className="text-sm font-extrabold text-[#3B2314]">3. Tingkat Kemanisan</h2>
+                <span className="text-[11px] font-semibold text-[#7A6355]">Pilih 1</span>
               </div>
               <div className="flex flex-wrap gap-2">
                 {CUSTOM_OPTIONS.sugar.map((opt) => {
@@ -175,7 +175,7 @@ export default function CustomizePage() {
                       key={opt.id}
                       onClick={() => setSugarId(opt.id)}
                       className={`min-h-[44px] px-4 rounded-full text-xs font-bold border-2 transition-all ${
-                        active ? 'border-[#141414] bg-[#141414] text-white' : 'border-[#E5E7EB] bg-white text-[#374151]'
+                        active ? 'border-[#6F4529] bg-[#6F4529] text-white' : 'border-[#EAE0D5] bg-white text-[#6F4529]'
                       }`}
                     >
                       {opt.label}
@@ -246,20 +246,20 @@ export default function CustomizePage() {
       </div>
 
       {/* Sticky Bottom CTA */}
-      <div className="shrink-0 p-4 bg-white border-t border-[#E5E7EB] flex items-center gap-3">
-        <div className="flex items-center gap-2 bg-[#F3F4F6] rounded-2xl p-1">
+      <div className="shrink-0 p-4 bg-white border-t border-[#EAE0D5] flex items-center gap-3">
+        <div className="flex items-center gap-2 bg-[#FDF9F5] border border-[#EAE0D5] rounded-2xl p-1">
           <button
             onClick={() => setQty((q) => Math.max(1, q - 1))}
             aria-label="Kurangi"
-            className="w-10 h-10 rounded-xl bg-white shadow-xs flex items-center justify-center"
+            className="w-10 h-10 rounded-xl bg-white shadow-xs flex items-center justify-center text-[#3B2314]"
           >
             <Minus className="w-4 h-4" />
           </button>
-          <span className="w-6 text-center font-bold text-sm tabular-nums">{qty}</span>
+          <span className="w-6 text-center font-bold text-sm tabular-nums text-[#3B2314]">{qty}</span>
           <button
             onClick={() => setQty((q) => q + 1)}
             aria-label="Tambah"
-            className="w-10 h-10 rounded-xl bg-white shadow-xs flex items-center justify-center"
+            className="w-10 h-10 rounded-xl bg-white shadow-xs flex items-center justify-center text-[#3B2314]"
           >
             <Plus className="w-4 h-4" />
           </button>
@@ -267,7 +267,7 @@ export default function CustomizePage() {
 
         <button
           onClick={handleAdd}
-          className="flex-1 min-h-[50px] px-5 rounded-2xl bg-[#D62828] hover:bg-[#B91C1C] text-white font-extrabold text-sm flex items-center justify-between"
+          className="flex-1 min-h-[50px] px-5 rounded-2xl bg-[#C83228] hover:bg-[#A92820] text-white font-extrabold text-sm flex items-center justify-between"
         >
           <span>Tambah</span>
           <span className="tabular-nums">{formatRp(totalPrice)}</span>

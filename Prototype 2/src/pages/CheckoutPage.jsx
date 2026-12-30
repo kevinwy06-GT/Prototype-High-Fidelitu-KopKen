@@ -10,6 +10,7 @@ import {
   AlertTriangle,
   RefreshCw,
   ShieldCheck,
+  CheckCircle2,
 } from 'lucide-react'
 import { MENU_ITEMS, SCHEDULE_SLOTS, formatRp } from '../data/mockData'
 import { useApp } from '../context/AppContext'
@@ -43,6 +44,7 @@ export default function CheckoutPage() {
     grandTotal,
     appliedVoucher,
     applyVoucher,
+    autoAppliedVoucher,
     bestVoucher,
     setActiveTab,
     placeOrder,
@@ -75,28 +77,28 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div className="absolute inset-0 z-40 bg-white flex flex-col animate-slide-up">
-      <div className="shrink-0 px-4 py-3 border-b border-[#E5E7EB] flex items-center gap-3">
+    <div className="absolute inset-0 z-40 bg-[#FDF9F5] flex flex-col animate-slide-up">
+      <div className="shrink-0 px-4 py-3 bg-[#3B2314] text-[#FDF9F5] flex items-center gap-3">
         <button
           onClick={() => setCheckoutOpen(false)}
           aria-label="Kembali"
-          className="w-11 h-11 rounded-full bg-[#F3F4F6] flex items-center justify-center"
+          className="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center"
         >
-          <ArrowLeft className="w-5 h-5 text-[#141414]" />
+          <ArrowLeft className="w-5 h-5 text-white" />
         </button>
         <div>
-          <h1 className="text-base font-extrabold text-[#141414]">Checkout</h1>
-          <p className="text-xs text-[#6B7280]">{cart.reduce((s, i) => s + i.qty, 0)} item</p>
+          <h1 className="text-base font-extrabold">Checkout</h1>
+          <p className="text-xs text-[#E5D3C2]">{cart.reduce((s, i) => s + i.qty, 0)} item</p>
         </div>
       </div>
 
-      <div className="flex-1 overflow-y-auto no-scrollbar p-4 space-y-5">
+      <div className="flex-1 overflow-y-auto no-scrollbar p-4 space-y-4">
         {cart.length === 0 ? (
-          <div className="py-16 text-center space-y-2">
-            <p className="font-bold text-base text-[#141414]">Keranjang kosong</p>
+          <div className="py-16 text-center space-y-2 bg-white rounded-2xl border border-[#EAE0D5]">
+            <p className="font-bold text-base text-[#3B2314]">Keranjang kosong</p>
             <button
               onClick={() => setCheckoutOpen(false)}
-              className="mt-2 min-h-[46px] px-6 rounded-2xl bg-[#141414] text-white text-xs font-bold"
+              className="mt-2 min-h-[46px] px-6 rounded-2xl bg-[#3B2314] text-white text-xs font-bold"
             >
               Pilih Menu
             </button>
@@ -104,20 +106,20 @@ export default function CheckoutPage() {
         ) : (
           <>
             {/* Outlet & Delivery */}
-            <section className="p-4 rounded-2xl bg-[#F6F6F7] space-y-3">
+            <section className="p-4 rounded-2xl bg-white border border-[#EAE0D5] space-y-3">
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-start gap-2.5">
-                  <MapPin className="w-5 h-5 text-[#D62828] shrink-0 mt-0.5" />
+                  <MapPin className="w-5 h-5 text-[#C83228] shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-bold text-sm text-[#141414]">{selectedOutlet.name}</p>
-                    <p className="text-xs text-[#6B7280]">
+                    <p className="font-bold text-sm text-[#3B2314]">{selectedOutlet.name}</p>
+                    <p className="text-xs text-[#7A6355]">
                       {selectedOutlet.distance} • Antrean {selectedOutlet.crowd} (±{selectedOutlet.estMinutes} mnt)
                     </p>
                   </div>
                 </div>
                 <button
                   onClick={() => setOutletModalOpen(true)}
-                  className="text-xs font-bold text-[#D62828] min-h-[36px] px-2"
+                  className="text-xs font-bold text-[#C83228] min-h-[36px] px-2"
                 >
                   Ubah
                 </button>
@@ -136,7 +138,9 @@ export default function CheckoutPage() {
                     key={t}
                     onClick={() => setServiceType(t)}
                     className={`min-h-[40px] rounded-xl text-xs font-bold ${
-                      serviceType === t ? 'bg-[#141414] text-white' : 'bg-white text-[#6B7280] border border-[#E5E7EB]'
+                      serviceType === t
+                        ? 'bg-[#3B2314] text-white'
+                        : 'bg-[#FDF9F5] text-[#7A6355] border border-[#EAE0D5]'
                     }`}
                   >
                     {t === 'pickup' ? 'Pick-up' : 'Delivery (+Rp8rb)'}
@@ -154,8 +158,8 @@ export default function CheckoutPage() {
                       if (addressError) setAddressError('')
                     }}
                     placeholder="Alamat antar lengkap..."
-                    className={`w-full min-h-[44px] px-3 rounded-xl border text-xs bg-white ${
-                      addressError ? 'border-[#B91C1C]' : 'border-[#E5E7EB]'
+                    className={`w-full min-h-[44px] px-3 rounded-xl border text-xs bg-[#FDF9F5] ${
+                      addressError ? 'border-[#B91C1C]' : 'border-[#DFD2C3]'
                     }`}
                   />
                   {addressError && <p className="text-[11px] text-[#B91C1C] mt-1 font-medium">{addressError}</p>}
@@ -164,7 +168,7 @@ export default function CheckoutPage() {
 
               {serviceType === 'pickup' && (
                 <div className="pt-1">
-                  <p className="text-[11px] font-bold text-[#6B7280] mb-1.5 flex items-center gap-1">
+                  <p className="text-[11px] font-bold text-[#7A6355] mb-1.5 flex items-center gap-1">
                     <Clock className="w-3.5 h-3.5" /> Waktu Ambil
                   </p>
                   <div className="grid grid-cols-2 gap-1.5">
@@ -174,8 +178,8 @@ export default function CheckoutPage() {
                         onClick={() => setScheduleSlot(s.id)}
                         className={`min-h-[40px] px-3 rounded-xl text-xs font-bold border ${
                           scheduleSlot === s.id
-                            ? 'bg-white border-[#141414] text-[#141414]'
-                            : 'bg-transparent border-[#E5E7EB] text-[#6B7280]'
+                            ? 'bg-[#FDF9F5] border-[#3B2314] text-[#3B2314]'
+                            : 'bg-white border-[#EAE0D5] text-[#7A6355]'
                         }`}
                       >
                         {s.label}
@@ -186,25 +190,59 @@ export default function CheckoutPage() {
               )}
             </section>
 
-            {/* Auto-Suggest Best Voucher (P2 Key Differentiator!) */}
-            {bestVoucher && (!appliedVoucher || appliedVoucher.id !== bestVoucher.voucher.id) ? (
-              <div className="p-4 rounded-2xl bg-[#FEF2F2] border border-[#FECACA] flex items-center justify-between gap-3">
+            {/* B-1: Auto-Applied Best Voucher Card */}
+            {appliedVoucher && discount > 0 ? (
+              <div className="p-4 rounded-2xl bg-[#E6F4EC] border border-[#A7F3D0] space-y-2.5">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-5 h-5 text-[#1E7E4E] shrink-0 mt-0.5" />
+                    <div>
+                      <span className="inline-block px-2 py-0.5 rounded-full bg-white text-[#1E7E4E] text-[10px] font-extrabold">
+                        {autoAppliedVoucher ? 'Otomatis Dipilih • Paling Hemat' : 'Voucher Aktif'}
+                      </span>
+                      <p className="text-xs font-extrabold text-[#065F46] mt-1">
+                        {appliedVoucher.code} — Hemat {formatRp(discount)}!
+                      </p>
+                      <p className="text-[11px] text-[#047857]">{appliedVoucher.title}</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="flex gap-2">
+                  <button
+                    onClick={() => {
+                      setCheckoutOpen(false)
+                      setActiveTab('promo')
+                    }}
+                    className="flex-1 min-h-[38px] rounded-xl bg-white border border-[#A7F3D0] text-[#065F46] text-xs font-bold"
+                  >
+                    Ganti Voucher
+                  </button>
+                  <button
+                    onClick={() => applyVoucher(null)}
+                    className="min-h-[38px] px-4 rounded-xl bg-white/70 text-[#7A6355] text-xs font-bold"
+                  >
+                    Lepas
+                  </button>
+                </div>
+              </div>
+            ) : bestVoucher ? (
+              <div className="p-4 rounded-2xl bg-[#FDF1EF] border border-[#F3C9C5] flex items-center justify-between gap-3">
                 <div className="flex items-start gap-2.5">
-                  <Sparkles className="w-5 h-5 text-[#D62828] shrink-0 mt-0.5" />
+                  <Sparkles className="w-5 h-5 text-[#C83228] shrink-0 mt-0.5" />
                   <div>
-                    <p className="text-xs font-extrabold text-[#141414]">
+                    <p className="text-xs font-extrabold text-[#3B2314]">
                       Voucher Paling Hemat: {bestVoucher.voucher.code}
                     </p>
-                    <p className="text-[11px] text-[#15803D] font-bold tabular-nums">
+                    <p className="text-[11px] text-[#1E7E4E] font-bold tabular-nums">
                       Langsung potong {formatRp(bestVoucher.saving)}!
                     </p>
                   </div>
                 </div>
                 <button
                   onClick={() => applyVoucher(bestVoucher.voucher)}
-                  className="min-h-[40px] px-3.5 rounded-xl bg-[#D62828] text-white text-xs font-bold shrink-0"
+                  className="min-h-[40px] px-3.5 rounded-xl bg-[#C83228] text-white text-xs font-bold shrink-0"
                 >
-                  Pasang
+                  Pasang Ulang
                 </button>
               </div>
             ) : (
@@ -213,46 +251,42 @@ export default function CheckoutPage() {
                   setCheckoutOpen(false)
                   setActiveTab('promo')
                 }}
-                className="w-full p-3.5 rounded-2xl border border-[#E5E7EB] flex items-center justify-between text-xs font-bold"
+                className="w-full p-3.5 rounded-2xl bg-white border border-[#EAE0D5] flex items-center justify-between text-xs font-bold"
               >
-                <span className="text-[#141414]">
-                  {appliedVoucher ? `Voucher aktif: ${appliedVoucher.code}` : 'Pilih Voucher Promo'}
-                </span>
-                <span className="text-[#15803D] tabular-nums">
-                  {discount > 0 ? `-${formatRp(discount)}` : 'Lihat Semua'}
-                </span>
+                <span className="text-[#3B2314]">Pilih Voucher Promo</span>
+                <span className="text-[#C83228]">Lihat Semua</span>
               </button>
             )}
 
             {/* Items */}
-            <section className="divide-y divide-[#F3F4F6] border border-[#E5E7EB] rounded-2xl px-4">
+            <section className="divide-y divide-[#F3ECE3] bg-white border border-[#EAE0D5] rounded-2xl px-4">
               {cart.map((item) => (
                 <div key={item.key} className="py-3.5 flex items-start gap-3">
                   <img src={item.image} alt={item.name} className="w-14 h-14 rounded-xl object-cover shrink-0" />
                   <div className="flex-1 min-w-0">
-                    <p className="font-bold text-sm text-[#141414]">{item.name}</p>
-                    <p className="text-[11px] text-[#6B7280] mt-0.5">{item.summary}</p>
+                    <p className="font-bold text-sm text-[#3B2314]">{item.name}</p>
+                    <p className="text-[11px] text-[#7A6355] mt-0.5">{item.summary}</p>
                     <div className="mt-2 flex items-center justify-between">
-                      <span className="font-extrabold text-xs text-[#141414] tabular-nums">
+                      <span className="font-extrabold text-xs text-[#C83228] tabular-nums">
                         {formatRp(item.unitPrice * item.qty)}
                       </span>
                       <div className="flex items-center gap-1.5">
                         <button
                           onClick={() => updateCartQty(item.key, -1)}
-                          className="w-8 h-8 rounded-lg bg-[#F3F4F6] flex items-center justify-center"
+                          className="w-8 h-8 rounded-lg bg-[#FDF9F5] border border-[#EAE0D5] flex items-center justify-center"
                         >
                           <Minus className="w-3.5 h-3.5" />
                         </button>
                         <span className="w-5 text-center text-xs font-bold tabular-nums">{item.qty}</span>
                         <button
                           onClick={() => updateCartQty(item.key, 1)}
-                          className="w-8 h-8 rounded-lg bg-[#F3F4F6] flex items-center justify-center"
+                          className="w-8 h-8 rounded-lg bg-[#FDF9F5] border border-[#EAE0D5] flex items-center justify-center"
                         >
                           <Plus className="w-3.5 h-3.5" />
                         </button>
                         <button
                           onClick={() => removeCartItem(item.key)}
-                          className="w-8 h-8 rounded-lg text-[#9CA3AF] hover:text-[#B91C1C] flex items-center justify-center"
+                          className="w-8 h-8 rounded-lg text-[#9C8576] hover:text-[#B91C1C] flex items-center justify-center"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -266,7 +300,7 @@ export default function CheckoutPage() {
             {/* Pastry Add-on */}
             {!hasPastry && pastryList.length > 0 && (
               <section className="space-y-2">
-                <p className="text-xs font-extrabold text-[#141414]">Tambahkan Pastry Teman Kopi</p>
+                <p className="text-xs font-extrabold text-[#3B2314]">Tambahkan Pastry Teman Kopi</p>
                 <div className="grid grid-cols-2 gap-2">
                   {pastryList.map((p) => (
                     <button
@@ -282,13 +316,13 @@ export default function CheckoutPage() {
                           qty: 1,
                         })
                       }
-                      className="p-3 rounded-2xl bg-[#F6F6F7] flex items-center justify-between gap-2 text-left"
+                      className="p-3 rounded-2xl bg-white border border-[#EAE0D5] flex items-center justify-between gap-2 text-left"
                     >
                       <div className="min-w-0">
-                        <p className="text-xs font-bold text-[#141414] truncate">{p.name}</p>
-                        <p className="text-[11px] font-bold text-[#D62828] tabular-nums">{formatRp(p.price)}</p>
+                        <p className="text-xs font-bold text-[#3B2314] truncate">{p.name}</p>
+                        <p className="text-[11px] font-bold text-[#C83228] tabular-nums">{formatRp(p.price)}</p>
                       </div>
-                      <Plus className="w-4 h-4 text-[#141414] shrink-0" />
+                      <Plus className="w-4 h-4 text-[#3B2314] shrink-0" />
                     </button>
                   ))}
                 </div>
@@ -298,8 +332,8 @@ export default function CheckoutPage() {
             {/* Payment */}
             <section className="space-y-2">
               <div className="flex items-center justify-between">
-                <h2 className="text-xs font-extrabold text-[#141414]">Pembayaran</h2>
-                <span className="text-[10px] font-semibold text-[#15803D] flex items-center gap-1">
+                <h2 className="text-xs font-extrabold text-[#3B2314]">Pembayaran</h2>
+                <span className="text-[10px] font-semibold text-[#1E7E4E] flex items-center gap-1">
                   <ShieldCheck className="w-3.5 h-3.5" /> Terenkripsi
                 </span>
               </div>
@@ -308,12 +342,12 @@ export default function CheckoutPage() {
                   <button
                     key={m.id}
                     onClick={() => setPaymentMethod(m.id)}
-                    className={`min-h-[48px] p-3 rounded-2xl border-2 text-left ${
-                      paymentMethod === m.id ? 'border-[#141414] bg-[#FAFAFA]' : 'border-[#E5E7EB]'
+                    className={`min-h-[48px] p-3 rounded-2xl border-2 text-left bg-white ${
+                      paymentMethod === m.id ? 'border-[#3B2314]' : 'border-[#EAE0D5]'
                     }`}
                   >
-                    <p className="text-xs font-bold text-[#141414]">{m.label}</p>
-                    <p className="text-[10px] text-[#6B7280]">{m.sub}</p>
+                    <p className="text-xs font-bold text-[#3B2314]">{m.label}</p>
+                    <p className="text-[10px] text-[#7A6355]">{m.sub}</p>
                   </button>
                 ))}
               </div>
@@ -332,26 +366,26 @@ export default function CheckoutPage() {
             )}
 
             {/* Summary */}
-            <section className="p-4 rounded-2xl bg-[#F6F6F7] space-y-1.5 text-xs">
-              <div className="flex justify-between text-[#6B7280]">
+            <section className="p-4 rounded-2xl bg-white border border-[#EAE0D5] space-y-1.5 text-xs">
+              <div className="flex justify-between text-[#7A6355]">
                 <span>Subtotal</span>
-                <span className="tabular-nums font-semibold text-[#141414]">{formatRp(subtotal)}</span>
+                <span className="tabular-nums font-semibold text-[#3B2314]">{formatRp(subtotal)}</span>
               </div>
               {deliveryFee > 0 && (
-                <div className="flex justify-between text-[#6B7280]">
+                <div className="flex justify-between text-[#7A6355]">
                   <span>Ongkir Delivery</span>
-                  <span className="tabular-nums font-semibold text-[#141414]">{formatRp(deliveryFee)}</span>
+                  <span className="tabular-nums font-semibold text-[#3B2314]">{formatRp(deliveryFee)}</span>
                 </div>
               )}
               {discount > 0 && (
-                <div className="flex justify-between text-[#15803D] font-bold">
+                <div className="flex justify-between text-[#1E7E4E] font-bold">
                   <span>Diskon ({appliedVoucher?.code})</span>
                   <span className="tabular-nums">-{formatRp(discount)}</span>
                 </div>
               )}
-              <div className="pt-2 border-t border-[#E5E7EB] flex justify-between text-sm font-extrabold text-[#141414]">
+              <div className="pt-2 border-t border-[#EAE0D5] flex justify-between text-sm font-extrabold text-[#3B2314]">
                 <span>Total</span>
-                <span className="tabular-nums text-[#D62828]">{formatRp(grandTotal)}</span>
+                <span className="tabular-nums text-[#C83228]">{formatRp(grandTotal)}</span>
               </div>
             </section>
           </>
@@ -359,11 +393,11 @@ export default function CheckoutPage() {
       </div>
 
       {cart.length > 0 && (
-        <div className="shrink-0 p-4 bg-white border-t border-[#E5E7EB]">
+        <div className="shrink-0 p-4 bg-white border-t border-[#EAE0D5]">
           <button
             disabled={isPaying}
             onClick={handlePay}
-            className="w-full min-h-[52px] px-5 rounded-2xl bg-[#D62828] hover:bg-[#B91C1C] text-white font-extrabold text-sm flex items-center justify-between disabled:opacity-70"
+            className="w-full min-h-[52px] px-5 rounded-2xl bg-[#C83228] hover:bg-[#A92820] text-white font-extrabold text-sm flex items-center justify-between disabled:opacity-70"
           >
             <span>{isPaying ? 'Memproses...' : 'Bayar & Pesan Sekarang'}</span>
             <span className="tabular-nums">{formatRp(grandTotal)}</span>

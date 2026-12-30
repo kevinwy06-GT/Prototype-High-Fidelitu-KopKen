@@ -44,7 +44,10 @@ export function AppProvider({ children }) {
   const [outletModalOpen, setOutletModalOpen] = useState(false)
   const [cameraOutletId, setCameraOutletId] = useState(null)
   const [queueDrawerOpen, setQueueDrawerOpen] = useState(false)
+  const [quickDrawerOpen, setQuickDrawerOpen] = useState(false)
   const [scanModalOpen, setScanModalOpen] = useState(false)
+  const [voucherOptOut, setVoucherOptOut] = useState(false)
+  const [autoAppliedVoucher, setAutoAppliedVoucher] = useState(false)
   const [toast, setToast] = useState(null)
 
   const selectedOutlet = OUTLETS.find((o) => o.id === selectedOutletId) || OUTLETS[0]
@@ -55,13 +58,31 @@ export function AppProvider({ children }) {
   const discount = calculateVoucherDiscount(appliedVoucher, subtotal, serviceType)
   const grandTotal = Math.max(0, subtotal + deliveryFee - discount)
 
-  // Compute best eligible voucher automatically for Auto-Suggest Best Voucher (P2 differentiator!)
+  // Compute best eligible voucher automatically for Auto-Apply Best Voucher (B-1!)
   const bestVoucher = VOUCHERS.reduce((best, v) => {
     const sav = calculateVoucherDiscount(v, subtotal, serviceType)
     if (sav <= 0) return best
     if (!best || sav > best.saving) return { voucher: v, saving: sav }
     return best
   }, null)
+
+  // Reset opt-out whenever cart items change so newly added items get best voucher automatically
+  const cartItemCount = cart.reduce((s, i) => s + i.qty, 0)
+  useEffect(() => {
+    if (cartItemCount > 0) {
+      setVoucherOptOut(false)
+    }
+  }, [cartItemCount])
+
+  // Auto-apply the best eligible voucher when opening Checkout or when cart/service changes
+  useEffect(() => {
+    if (!checkoutOpen || cart.length === 0 || voucherOptOut) return
+    if (!bestVoucher) return
+    if (!appliedVoucher || discount === 0) {
+      setAppliedVoucherId(bestVoucher.voucher.id)
+      setAutoAppliedVoucher(true)
+    }
+  }, [checkoutOpen, cart.length, voucherOptOut, bestVoucher?.voucher?.id, appliedVoucher?.id, discount])
 
   useEffect(() => {
     try {
@@ -190,12 +211,25 @@ export function AppProvider({ children }) {
     setCheckoutOpen(true)
   }
 
+  function navigateTab(tabId) {
+    setCheckoutOpen(false)
+    setCustomizingItem(null)
+    setQueueDrawerOpen(false)
+    setQuickDrawerOpen(false)
+    setActiveTab(tabId)
+  }
+
   function applyVoucher(voucher) {
     if (!voucher) {
       setAppliedVoucherId(null)
+      setVoucherOptOut(true)
+      setAutoAppliedVoucher(false)
+      showToast('Voucher dilepas', 'info')
       return
     }
     setAppliedVoucherId(voucher.id)
+    setVoucherOptOut(false)
+    setAutoAppliedVoucher(false)
     showToast(`Voucher ${voucher.code} aktif!`, 'success')
   }
 
@@ -258,6 +292,7 @@ export function AppProvider({ children }) {
       value={{
         activeTab,
         setActiveTab,
+        navigateTab,
         selectedOutlet,
         selectedOutletId,
         setSelectedOutletId,
@@ -275,6 +310,7 @@ export function AppProvider({ children }) {
         grandTotal,
         appliedVoucher,
         applyVoucher,
+        autoAppliedVoucher,
         bestVoucher,
         regularOrders,
         saveRegularOrder,
@@ -299,6 +335,8 @@ export function AppProvider({ children }) {
         setCameraOutletId,
         queueDrawerOpen,
         setQueueDrawerOpen,
+        quickDrawerOpen,
+        setQuickDrawerOpen,
         scanModalOpen,
         setScanModalOpen,
         toast,

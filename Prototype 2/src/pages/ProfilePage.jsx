@@ -36,34 +36,34 @@ export default function ProfilePage() {
     <div className="px-4 pt-2 pb-36 space-y-5">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-extrabold text-[#141414]">Saya</h1>
-          <p className="text-xs text-[#6B7280]">Kevin William • 0812-3456-7890</p>
+          <h1 className="text-xl font-extrabold text-[#3B2314]">Saya</h1>
+          <p className="text-xs text-[#7A6355]">Kevin William • 0812-3456-7890</p>
         </div>
         <button
           onClick={() => setScanModalOpen(true)}
-          className="min-h-[44px] px-4 rounded-2xl bg-[#141414] text-white text-xs font-bold flex items-center gap-2"
+          className="min-h-[44px] px-4 rounded-2xl bg-[#3B2314] text-white text-xs font-bold flex items-center gap-2"
         >
-          <QrCode className="w-4 h-4 text-[#FACC15]" />
+          <QrCode className="w-4 h-4 text-[#FBBF24]" />
           QR Member
         </button>
       </div>
 
       {/* Points Progress */}
-      <div className="p-4 rounded-2xl bg-[#F6F6F7] space-y-2.5">
+      <div className="p-4 rounded-2xl bg-[#3B2314] text-[#FDF9F5] space-y-2.5">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-extrabold text-[#141414] flex items-center gap-1.5">
-            <Gift className="w-4 h-4 text-[#D62828]" /> Kenangan Points
+          <span className="text-xs font-extrabold flex items-center gap-1.5 text-[#E5C9A8]">
+            <Gift className="w-4 h-4 text-[#FBBF24]" /> Kenangan Points
           </span>
-          <span className="text-sm font-extrabold text-[#141414] tabular-nums">{points} / 200 pt</span>
+          <span className="text-sm font-extrabold tabular-nums">{points} / 200 pt</span>
         </div>
-        <div className="h-2 rounded-full bg-[#E5E7EB] overflow-hidden">
+        <div className="h-2 rounded-full bg-white/15 overflow-hidden">
           <div
-            className="h-full rounded-full bg-[#D62828]"
+            className="h-full rounded-full bg-[#FBBF24]"
             style={{ width: `${Math.min(100, Math.round((points / 200) * 100))}%` }}
           />
         </div>
-        <p className="text-[11px] text-[#6B7280]">
-          {Math.max(0, 200 - points)} poin lagi menuju <strong>Gratis 1 Minuman</strong>.
+        <p className="text-[11px] text-[#E5D3C2]">
+          {Math.max(0, 200 - points)} poin lagi menuju <strong className="text-white">Gratis 1 Minuman</strong>.
         </p>
       </div>
 
@@ -114,7 +114,7 @@ export default function ProfilePage() {
             </div>
             <button
               onClick={() => reorderRegular(reg)}
-              className="min-h-[42px] px-3.5 rounded-xl bg-[#141414] text-white text-xs font-bold flex items-center gap-1 shrink-0"
+              className="min-h-[42px] px-3.5 rounded-xl bg-[#3B2314] text-white text-xs font-bold flex items-center gap-1 shrink-0"
             >
               <RotateCcw className="w-3.5 h-3.5" /> Pesan
             </button>
