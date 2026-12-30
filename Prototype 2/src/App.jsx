@@ -4,7 +4,6 @@ import MobileShell from './components/MobileShell'
 import OutletModal from './components/OutletModal'
 import CameraModal from './components/CameraModal'
 import QueueDrawer from './components/QueueDrawer'
-import QuickToolsDrawer from './components/QuickToolsDrawer'
 import ScanMemberModal from './components/ScanMemberModal'
 import OrderHomePage from './pages/OrderHomePage'
 import CustomizePage from './pages/CustomizePage'
@@ -24,7 +23,6 @@ function AppContent() {
           <OutletModal />
           <CameraModal />
           <QueueDrawer />
-          <QuickToolsDrawer />
           <ScanMemberModal />
         </>
       }

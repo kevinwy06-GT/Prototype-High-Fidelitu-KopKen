@@ -26,7 +26,6 @@ export default function MobileShell({ children, overlays }) {
     scanModalOpen,
     outletModalOpen,
     cameraOutletId,
-    quickDrawerOpen,
   } = useApp()
 
   const totalItems = cart.reduce((s, i) => s + i.qty, 0)
@@ -37,8 +36,7 @@ export default function MobileShell({ children, overlays }) {
       queueDrawerOpen ||
       scanModalOpen ||
       outletModalOpen ||
-      cameraOutletId ||
-      quickDrawerOpen
+      cameraOutletId
   )
 
   return (

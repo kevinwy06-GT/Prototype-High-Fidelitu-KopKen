@@ -44,7 +44,6 @@ export function AppProvider({ children }) {
   const [outletModalOpen, setOutletModalOpen] = useState(false)
   const [cameraOutletId, setCameraOutletId] = useState(null)
   const [queueDrawerOpen, setQueueDrawerOpen] = useState(false)
-  const [quickDrawerOpen, setQuickDrawerOpen] = useState(false)
   const [scanModalOpen, setScanModalOpen] = useState(false)
   const [voucherOptOut, setVoucherOptOut] = useState(false)
   const [autoAppliedVoucher, setAutoAppliedVoucher] = useState(false)
@@ -215,7 +214,6 @@ export function AppProvider({ children }) {
     setCheckoutOpen(false)
     setCustomizingItem(null)
     setQueueDrawerOpen(false)
-    setQuickDrawerOpen(false)
     setActiveTab(tabId)
   }
 
@@ -335,8 +333,6 @@ export function AppProvider({ children }) {
         setCameraOutletId,
         queueDrawerOpen,
         setQueueDrawerOpen,
-        quickDrawerOpen,
-        setQuickDrawerOpen,
         scanModalOpen,
         setScanModalOpen,
         toast,

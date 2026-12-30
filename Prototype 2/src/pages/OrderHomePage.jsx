@@ -2,7 +2,6 @@ import React, { useState } from 'react'
 import {
   MapPin,
   ChevronDown,
-  Menu,
   QrCode,
   Search,
   Plus,
@@ -20,7 +19,6 @@ export default function OrderHomePage() {
   const {
     selectedOutlet,
     setOutletModalOpen,
-    setQuickDrawerOpen,
     serviceType,
     setServiceType,
     setScanModalOpen,
@@ -43,30 +41,21 @@ export default function OrderHomePage() {
 
   return (
     <div className="pb-36">
-      {/* Rich Coffee-Brown Brand Header Band (B-5 identity + B-3 drawer button) */}
+      {/* Rich Coffee-Brown Brand Header Band (B-5 identity, clean 2-element top row) */}
       <header className="bg-[#3B2314] text-[#FDF9F5] px-4 pt-2 pb-4 rounded-b-3xl shadow-sm space-y-3">
-        <div className="flex items-center justify-between gap-2">
-          <button
-            onClick={() => setQuickDrawerOpen(true)}
-            aria-label="Buka drawer fitur"
-            className="min-h-[42px] px-3 rounded-xl bg-white/12 hover:bg-white/20 flex items-center gap-1.5 text-xs font-bold text-[#FDF9F5] shrink-0"
-          >
-            <Menu className="w-4 h-4" />
-            Fitur
-          </button>
-
+        <div className="flex items-center justify-between gap-3">
           <button
             onClick={() => setOutletModalOpen(true)}
-            className="flex-1 min-w-0 px-2 text-center"
+            className="flex-1 min-w-0 text-left"
           >
-            <div className="inline-flex items-center justify-center gap-1 max-w-full">
-              <MapPin className="w-3.5 h-3.5 text-[#FBBF24] shrink-0" />
+            <div className="inline-flex items-center gap-1 max-w-full">
+              <MapPin className="w-4 h-4 text-[#FBBF24] shrink-0" />
               <span className="font-extrabold text-sm truncate">
                 {selectedOutlet.name.replace('Kopi Kenangan ', '')}
               </span>
               <ChevronDown className="w-4 h-4 text-[#E5C9A8] shrink-0" />
             </div>
-            <p className="text-[10px] text-[#E5D3C2] flex items-center justify-center gap-1 mt-0.5">
+            <p className="text-[11px] text-[#E5D3C2] flex items-center gap-1.5 mt-0.5 pl-5">
               <span className="tabular-nums font-semibold">{selectedOutlet.distance}</span>
               <span>•</span>
               <Users className="w-3 h-3" />
