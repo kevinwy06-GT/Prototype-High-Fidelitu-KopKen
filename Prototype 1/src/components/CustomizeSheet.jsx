@@ -45,7 +45,12 @@ export default function CustomizeSheet() {
 
   function handleAdd() {
     const summaryParts = customizingItem.customizable
-      ? [selectedSize.label, selectedIce.label, selectedSugar.label, ...selectedToppings.map((t) => t.label)]
+      ? [
+          `${selectedSize.label} (${selectedSize.volume})`,
+          selectedIce.label,
+          selectedSugar.label,
+          ...selectedToppings.map((t) => t.label),
+        ]
       : ['Dipanggang hangat']
     if (notes.trim()) summaryParts.push(`Catatan: ${notes.trim()}`)
 
@@ -66,7 +71,7 @@ export default function CustomizeSheet() {
         menuId: customizingItem.id,
         name: customizingItem.name,
         image: customizingItem.image,
-        size: selectedSize.label,
+        size: `${selectedSize.label} (${selectedSize.volume})`,
         ice: selectedIce.label,
         sugar: selectedSugar.label,
         toppings: selectedToppings.map((t) => t.label),
@@ -105,7 +110,7 @@ export default function CustomizeSheet() {
         <div className="p-4 space-y-5 overflow-y-auto no-scrollbar">
           {customizingItem.customizable && (
             <>
-              {/* Radio: Size */}
+              {/* Radio: Size with clear ml volume (A-5) */}
               <div>
                 <div className="flex items-center justify-between mb-2">
                   <h3 className="text-sm font-bold text-[#2B1B17]">Ukuran Gelas</h3>
@@ -121,15 +126,18 @@ export default function CustomizeSheet() {
                         key={s.id}
                         type="button"
                         onClick={() => setSizeId(s.id)}
-                        className={`min-h-[48px] px-3 py-2.5 rounded-xl border-2 text-left flex items-center justify-between transition-all ${
+                        className={`min-h-[54px] px-3.5 py-2.5 rounded-xl border-2 text-left flex items-center justify-between transition-all ${
                           active
                             ? 'bg-white border-[#C83228] text-[#2B1B17]'
                             : 'bg-white border-[#E7DFD5] text-[#6B5A53]'
                         }`}
                       >
-                        <span className="text-xs font-bold">{s.label}</span>
+                        <div>
+                          <span className="block text-xs font-bold">{s.label}</span>
+                          <span className="block text-[11px] text-[#6B5A53]">{s.volume}</span>
+                        </div>
                         <span className="text-xs tabular-nums font-semibold">
-                          {s.priceDelta > 0 ? `+${formatRp(s.priceDelta)}` : 'Gratis'}
+                          {s.priceDelta > 0 ? `+${formatRp(s.priceDelta)}` : 'Standar'}
                         </span>
                       </button>
                     )
@@ -151,7 +159,7 @@ export default function CustomizeSheet() {
                         key={opt.id}
                         type="button"
                         onClick={() => setIceId(opt.id)}
-                        className={`min-h-[48px] px-3 py-2 rounded-xl border-2 text-xs font-semibold flex items-center gap-2 transition-all ${
+                        className={`min-h-[44px] px-3 py-2 rounded-xl border-2 text-xs font-semibold flex items-center gap-2 transition-all ${
                           active
                             ? 'bg-white border-[#C83228] text-[#2B1B17]'
                             : 'bg-white border-[#E7DFD5] text-[#6B5A53]'
@@ -171,13 +179,13 @@ export default function CustomizeSheet() {
                 </div>
               </div>
 
-              {/* Radio: Sugar */}
+              {/* Radio: Sugar (compact 3-column grid to reduce scrolling) */}
               <div>
                 <div className="flex items-center justify-between mb-2">
                   <h3 className="text-sm font-bold text-[#2B1B17]">Tingkat Gula</h3>
                   <span className="text-[11px] font-semibold text-[#6B5A53]">Pilih 1</span>
                 </div>
-                <div className="space-y-2">
+                <div className="grid grid-cols-3 gap-2">
                   {CUSTOM_OPTIONS.sugar.map((opt) => {
                     const active = sugarId === opt.id
                     return (
@@ -185,19 +193,12 @@ export default function CustomizeSheet() {
                         key={opt.id}
                         type="button"
                         onClick={() => setSugarId(opt.id)}
-                        className={`w-full min-h-[48px] px-3.5 py-2.5 rounded-xl border-2 text-xs font-semibold flex items-center gap-2.5 transition-all ${
+                        className={`min-h-[48px] px-2 py-2 rounded-xl border-2 text-[11px] font-bold text-center leading-tight transition-all ${
                           active
-                            ? 'bg-white border-[#C83228] text-[#2B1B17]'
+                            ? 'bg-[#C83228] border-[#C83228] text-white'
                             : 'bg-white border-[#E7DFD5] text-[#6B5A53]'
                         }`}
                       >
-                        <span
-                          className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${
-                            active ? 'border-[#C83228]' : 'border-[#BDB1A6]'
-                          }`}
-                        >
-                          {active && <span className="w-2 h-2 rounded-full bg-[#C83228]" />}
-                        </span>
                         {opt.label}
                       </button>
                     )

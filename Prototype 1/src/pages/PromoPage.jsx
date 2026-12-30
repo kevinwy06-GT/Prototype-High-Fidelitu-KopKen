@@ -1,12 +1,12 @@
 import React, { useState } from 'react'
-import { Search, TicketPercent, CheckCircle2, Clock } from 'lucide-react'
-import { VOUCHERS, formatRp, calculateVoucherDiscount } from '../data/mockData'
+import { Search, TicketPercent, CheckCircle2, Clock, Info, AlertCircle } from 'lucide-react'
+import { VOUCHERS, formatRp, getVoucherStatus } from '../data/mockData'
 import { useApp } from '../context/AppContext'
 
 const FILTERS = ['Semua', 'Pick-up', 'Delivery', 'Harian', 'Bundling', 'Member']
 
 export default function PromoPage() {
-  const { appliedVoucher, applyVoucher, cart, subtotal, serviceType, setCartOpen, setActiveTab, showToast } = useApp()
+  const { appliedVoucher, applyVoucher, cart, subtotal, serviceType, setCartOpen } = useApp()
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState('Semua')
 
@@ -19,21 +19,37 @@ export default function PromoPage() {
     return matchF && matchQ
   })
 
+  // A-4: After selecting a promo, always route straight to Cart/Checkout
   function handleUseVoucher(v) {
-    applyVoucher(v)
-    if (cart.length > 0) {
+    const ok = applyVoucher(v)
+    if (ok) {
       setCartOpen(true)
-    } else {
-      showToast(`Voucher ${v.code} disimpan! Yuk pilih menu dulu.`, 'success')
-      setActiveTab('menu')
     }
   }
 
   return (
-    <div className="px-4 pt-2 pb-24 space-y-4">
-      <div>
-        <h1 className="text-lg font-extrabold text-[#2B1B17]">Promo & Voucher</h1>
-        <p className="text-xs text-[#6B5A53]">Semua potongan harga terkumpul di satu tempat</p>
+    <div className="px-4 pt-2 pb-6 space-y-4">
+      <div className="flex items-start justify-between gap-2">
+        <div>
+          <h1 className="text-lg font-extrabold text-[#2B1B17]">Promo & Voucher</h1>
+          <p className="text-xs text-[#6B5A53]">Semua potongan harga di satu tempat</p>
+        </div>
+        <span
+          className={`px-2.5 py-1 rounded-full text-[11px] font-extrabold tabular-nums shrink-0 ${
+            appliedVoucher ? 'bg-[#E6F4EC] text-[#1E7E4E]' : 'bg-[#EFE7DD] text-[#6B5A53]'
+          }`}
+        >
+          {appliedVoucher ? '1/1 Aktif' : '0/1 Aktif'}
+        </span>
+      </div>
+
+      {/* Explicit single-voucher rule banner (A-1) */}
+      <div className="p-3 rounded-2xl bg-[#FFF8E7] border border-[#F3D9A4] flex items-start gap-2.5 text-xs text-[#7C4A03]">
+        <Info className="w-4 h-4 shrink-0 mt-0.5 text-[#B45309]" />
+        <p className="leading-snug">
+          <strong>Aturan Promo:</strong> Maksimal <strong>1 voucher</strong> per transaksi. Memilih voucher baru
+          otomatis menggantikan voucher sebelumnya.
+        </p>
       </div>
 
       {/* Search Voucher */}
@@ -70,13 +86,18 @@ export default function PromoPage() {
       <div className="space-y-3">
         {filtered.map((v) => {
           const isApplied = appliedVoucher?.id === v.id
-          const estSaving = cart.length > 0 ? calculateVoucherDiscount(v, subtotal, serviceType) : null
+          const status = getVoucherStatus(v, subtotal, serviceType, cart.length)
+          const disabledUse = !status.eligible && !isApplied
 
           return (
             <div
               key={v.id}
-              className={`p-4 rounded-2xl bg-white border-2 transition-all ${
-                isApplied ? 'border-[#1E7E4E] shadow-sm' : 'border-[#E7DFD5]'
+              className={`p-4 rounded-2xl border-2 transition-all ${
+                isApplied
+                  ? 'bg-white border-[#1E7E4E] shadow-sm'
+                  : disabledUse
+                  ? 'bg-[#F3EFEA] border-transparent opacity-80'
+                  : 'bg-white border-[#E7DFD5]'
               }`}
             >
               <div className="flex items-start justify-between gap-2">
@@ -86,7 +107,7 @@ export default function PromoPage() {
                   </div>
                   <div>
                     <span className="inline-block px-2 py-0.5 rounded-full bg-[#FAF7F2] text-[#C83228] text-[10px] font-extrabold">
-                      {v.badge} • Kode: {v.code}
+                      {v.badge} • {v.code}
                     </span>
                     <h2 className="font-bold text-sm text-[#2B1B17] mt-0.5">{v.title}</h2>
                   </div>
@@ -101,22 +122,41 @@ export default function PromoPage() {
                   <p className="flex items-center gap-1">
                     <Clock className="w-3 h-3" /> {v.expiry}
                   </p>
-                  <p className="font-semibold text-[#2B1B17] tabular-nums mt-0.5">
-                    Min. belanja {formatRp(v.minSpend)}
-                    {estSaving > 0 && <span className="text-[#1E7E4E]"> • Hemat {formatRp(estSaving)}</span>}
-                  </p>
+                  {!status.eligible && cart.length > 0 ? (
+                    <p className="text-[#B45309] font-semibold flex items-center gap-1 mt-0.5">
+                      <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                      {status.reason}
+                    </p>
+                  ) : (
+                    <p className="font-semibold text-[#2B1B17] tabular-nums mt-0.5">
+                      Min. belanja {formatRp(v.minSpend)}
+                      {status.saving > 0 && (
+                        <span className="text-[#1E7E4E]"> • Hemat {formatRp(status.saving)}</span>
+                      )}
+                    </p>
+                  )}
                 </div>
 
-                <button
-                  onClick={() => handleUseVoucher(v)}
-                  className={`min-h-[42px] px-4 rounded-xl text-xs font-bold shrink-0 transition-colors ${
-                    isApplied
-                      ? 'bg-[#E6F4EC] text-[#1E7E4E]'
-                      : 'bg-[#C83228] hover:bg-[#A92820] text-white'
-                  }`}
-                >
-                  {isApplied ? 'Terpasang' : 'Pakai'}
-                </button>
+                {isApplied ? (
+                  <button
+                    onClick={() => applyVoucher(null)}
+                    className="min-h-[42px] px-4 rounded-xl bg-[#E6F4EC] text-[#1E7E4E] border border-[#A7F3D0] text-xs font-bold shrink-0"
+                  >
+                    Lepas
+                  </button>
+                ) : (
+                  <button
+                    disabled={disabledUse}
+                    onClick={() => handleUseVoucher(v)}
+                    className={`min-h-[42px] px-4 rounded-xl text-xs font-bold shrink-0 transition-colors ${
+                      disabledUse
+                        ? 'bg-[#DDD5CC] text-[#8A7D76] cursor-not-allowed'
+                        : 'bg-[#C83228] hover:bg-[#A92820] text-white'
+                    }`}
+                  >
+                    {appliedVoucher ? 'Ganti' : 'Pakai'}
+                  </button>
+                )}
               </div>
             </div>
           )

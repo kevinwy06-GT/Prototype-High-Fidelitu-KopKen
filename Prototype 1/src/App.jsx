@@ -17,20 +17,25 @@ function AppContent() {
   const { activeTab } = useApp()
 
   return (
-    <MobileShell>
+    <MobileShell
+      overlays={
+        <>
+          <OutletSheet />
+          <CameraSheet />
+          <CustomizeSheet />
+          <VoucherSheet />
+          <ScanMemberModal />
+        </>
+      }
+    >
       {activeTab === 'home' && <HomePage />}
       {activeTab === 'menu' && <MenuPage />}
       {activeTab === 'promo' && <PromoPage />}
       {activeTab === 'orders' && <OrdersPage />}
       {activeTab === 'member' && <MemberPage />}
 
-      {/* Overlays & M3 Bottom Sheets */}
+      {/* Cart/Checkout stays inside content area so 5-tab Bottom Nav remains visible */}
       <CartCheckoutPage />
-      <OutletSheet />
-      <CameraSheet />
-      <CustomizeSheet />
-      <VoucherSheet />
-      <ScanMemberModal />
     </MobileShell>
   )
 }

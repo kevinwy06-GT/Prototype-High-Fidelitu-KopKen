@@ -15,7 +15,8 @@ export default function VoucherSheet() {
           <div>
             <h2 className="text-base font-bold text-[#2B1B17]">Pilih Voucher Hemat</h2>
             <p className="text-xs text-[#6B5A53]">
-              Subtotal saat ini: <strong className="tabular-nums text-[#2B1B17]">{formatRp(subtotal)}</strong>
+              Maks. 1 voucher per transaksi • Subtotal:{' '}
+              <strong className="tabular-nums text-[#2B1B17]">{formatRp(subtotal)}</strong>
             </p>
           </div>
           <button
@@ -76,20 +77,20 @@ export default function VoucherSheet() {
                   )}
 
                   <button
-                    disabled={!eligible}
+                    disabled={!eligible && !isSelected}
                     onClick={() => {
                       applyVoucher(isSelected ? null : v)
                       setVoucherSheetOpen(false)
                     }}
                     className={`min-h-[40px] px-4 rounded-xl text-xs font-bold transition-colors ${
-                      !eligible
+                      !eligible && !isSelected
                         ? 'bg-[#DDD5CC] text-[#8A7D76] cursor-not-allowed'
                         : isSelected
                         ? 'bg-[#F3ECE3] text-[#2B1B17]'
                         : 'bg-[#C83228] text-white'
                     }`}
                   >
-                    {isSelected ? 'Lepas' : 'Pakai'}
+                    {isSelected ? 'Lepas' : appliedVoucher ? 'Ganti' : 'Pakai'}
                   </button>
                 </div>
               </div>

@@ -6,11 +6,9 @@ import { useApp } from '../context/AppContext'
 const CATEGORIES = ['Semua', 'Kopi', 'Non-Kopi', 'Pastry']
 
 export default function MenuPage() {
-  const { selectedOutlet, setOutletSheetOpen, setCustomizingItem, cart, setCartOpen, grandTotal } = useApp()
+  const { selectedOutlet, setOutletSheetOpen, setCustomizingItem } = useApp()
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState('Semua')
-
-  const totalCartItems = cart.reduce((s, i) => s + i.qty, 0)
 
   const filtered = MENU_ITEMS.filter((item) => {
     const matchCat = category === 'Semua' || item.category === category
@@ -21,7 +19,7 @@ export default function MenuPage() {
   })
 
   return (
-    <div className="px-4 pt-2 pb-28 space-y-4">
+    <div className="px-4 pt-2 pb-6 space-y-4">
       <div className="flex items-center justify-between">
         <h1 className="text-lg font-extrabold text-[#2B1B17]">Menu</h1>
         <button
@@ -138,24 +136,6 @@ export default function MenuPage() {
           })
         )}
       </div>
-
-      {/* Floating Cart Bar */}
-      {totalCartItems > 0 && (
-        <div className="absolute bottom-24 left-4 right-4 z-20">
-          <button
-            onClick={() => setCartOpen(true)}
-            className="w-full min-h-[52px] px-4 rounded-2xl bg-[#2B1B17] text-white shadow-lg flex items-center justify-between"
-          >
-            <div className="flex items-center gap-2.5">
-              <span className="w-7 h-7 rounded-full bg-[#C83228] text-xs font-extrabold flex items-center justify-center tabular-nums">
-                {totalCartItems}
-              </span>
-              <span className="text-sm font-bold">Lanjut ke Keranjang</span>
-            </div>
-            <span className="text-sm font-extrabold tabular-nums">{formatRp(grandTotal)}</span>
-          </button>
-        </div>
-      )}
     </div>
   )
 }

@@ -5,6 +5,7 @@ import {
   DEFAULT_REGULAR_ORDERS,
   INITIAL_HISTORY,
   calculateVoucherDiscount,
+  getVoucherStatus,
 } from '../data/mockData'
 
 const AppContext = createContext(null)
@@ -181,13 +182,27 @@ export function AppProvider({ children }) {
     setCartOpen(true)
   }
 
+  function navigateTab(tabId) {
+    setCartOpen(false)
+    setActiveTab(tabId)
+  }
+
   function applyVoucher(voucher) {
     if (!voucher) {
       setAppliedVoucherId(null)
-      return
+      showToast('Voucher dilepas', 'info')
+      return true
+    }
+    if (cart.length > 0) {
+      const status = getVoucherStatus(voucher, subtotal, serviceType, cart.length)
+      if (!status.eligible) {
+        showToast(`${voucher.code} belum bisa dipakai: ${status.reason}`, 'error')
+        return false
+      }
     }
     setAppliedVoucherId(voucher.id)
-    showToast(`Voucher ${voucher.code} berhasil dipasang!`, 'success')
+    showToast(`Voucher ${voucher.code} dipasang (1/1 voucher aktif)`, 'success')
+    return true
   }
 
   function placeOrder({ paymentMethod, scheduleSlot }) {
@@ -248,6 +263,7 @@ export function AppProvider({ children }) {
       value={{
         activeTab,
         setActiveTab,
+        navigateTab,
         selectedOutlet,
         selectedOutletId,
         setSelectedOutletId,

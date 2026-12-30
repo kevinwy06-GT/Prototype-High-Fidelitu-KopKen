@@ -43,6 +43,9 @@ export default function CartCheckoutPage() {
     appliedVoucher,
     setVoucherSheetOpen,
     placeOrder,
+    setActiveTab,
+    regularOrders,
+    reorderRegular,
   } = useApp()
 
   const [scheduleSlot, setScheduleSlot] = useState('now')
@@ -78,7 +81,7 @@ export default function CartCheckoutPage() {
   }
 
   return (
-    <div className="absolute inset-0 z-40 bg-[#FAF7F2] flex flex-col animate-slide-up">
+    <div className="absolute inset-0 z-30 bg-[#FAF7F2] flex flex-col animate-slide-up">
       {/* Header */}
       <div className="shrink-0 px-4 py-3 bg-white border-b border-[#E7DFD5] flex items-center gap-3">
         <button
@@ -97,15 +100,46 @@ export default function CartCheckoutPage() {
       {/* Body */}
       <div className="flex-1 overflow-y-auto no-scrollbar p-4 space-y-4">
         {cart.length === 0 ? (
-          <div className="py-16 text-center bg-white rounded-2xl border border-[#E7DFD5] p-6">
-            <p className="font-bold text-base text-[#2B1B17]">Keranjangmu masih kosong</p>
-            <p className="text-xs text-[#6B5A53] mt-1">Pilih kopi atau pastry favoritmu dulu ya.</p>
-            <button
-              onClick={() => setCartOpen(false)}
-              className="mt-4 min-h-[48px] px-6 rounded-xl bg-[#C83228] text-white text-sm font-bold"
-            >
-              Jelajahi Menu
-            </button>
+          <div className="space-y-4">
+            {appliedVoucher && (
+              <div className="p-4 rounded-2xl bg-[#E6F4EC] border border-[#A7F3D0] text-[#065F46] space-y-1">
+                <p className="text-xs font-extrabold">
+                  Voucher {appliedVoucher.code} sudah tersimpan di keranjang!
+                </p>
+                <p className="text-[11px]">
+                  {appliedVoucher.title} • Min. belanja {formatRp(appliedVoucher.minSpend)}. Tambahkan menu agar
+                  diskon otomatis terpasang.
+                </p>
+              </div>
+            )}
+
+            <div className="py-12 text-center bg-white rounded-2xl border border-[#E7DFD5] p-6 space-y-3">
+              <p className="font-bold text-base text-[#2B1B17]">Keranjangmu masih kosong</p>
+              <p className="text-xs text-[#6B5A53]">
+                {appliedVoucher
+                  ? 'Pilih kopi atau pastry favoritmu untuk langsung memakai voucher.'
+                  : 'Pilih kopi atau pastry favoritmu dulu ya.'}
+              </p>
+              <div className="pt-1 space-y-2">
+                <button
+                  onClick={() => {
+                    setCartOpen(false)
+                    setActiveTab('menu')
+                  }}
+                  className="w-full min-h-[48px] px-6 rounded-xl bg-[#C83228] text-white text-sm font-bold"
+                >
+                  Pilih Menu Sekarang
+                </button>
+                {regularOrders.length > 0 && (
+                  <button
+                    onClick={() => reorderRegular(regularOrders[0])}
+                    className="w-full min-h-[44px] px-6 rounded-xl bg-[#FAF7F2] border border-[#D7C9BA] text-[#2B1B17] text-xs font-bold"
+                  >
+                    Tambah Pesanan Reguler (1-Tap)
+                  </button>
+                )}
+              </div>
+            </div>
           </div>
         ) : (
           <>
@@ -297,8 +331,16 @@ export default function CartCheckoutPage() {
                   <p className="text-sm font-bold text-[#2B1B17]">
                     {appliedVoucher ? appliedVoucher.title : 'Pakai Voucher Hemat'}
                   </p>
-                  <p className="text-xs text-[#1E7E4E] font-semibold tabular-nums">
-                    {discount > 0 ? `Potongan ${formatRp(discount)} aktif!` : 'Cek 5 voucher tersedia hari ini'}
+                  <p
+                    className={`text-xs font-semibold tabular-nums ${
+                      appliedVoucher && discount === 0 ? 'text-[#B45309]' : 'text-[#1E7E4E]'
+                    }`}
+                  >
+                    {discount > 0
+                      ? `Potongan ${formatRp(discount)} aktif (1/1 voucher)`
+                      : appliedVoucher
+                      ? 'Syarat voucher belum terpenuhi — ketuk untuk ganti/lepas'
+                      : 'Maks. 1 voucher • Cek 5 voucher tersedia'}
                   </p>
                 </div>
               </div>

@@ -185,25 +185,25 @@ export const MENU_ITEMS = [
 
 export const CUSTOM_OPTIONS = {
   sizes: [
-    { id: 'regular', label: 'Regular (R)', priceDelta: 0 },
-    { id: 'large', label: 'Large (L)', priceDelta: 5000 },
+    { id: 'regular', label: 'Regular', volume: '360 ml', priceDelta: 0 },
+    { id: 'large', label: 'Large', volume: '480 ml', priceDelta: 5000 },
   ],
   ice: [
-    { id: 'normal-ice', label: 'Normal Ice' },
-    { id: 'less-ice', label: 'Less Ice' },
-    { id: 'no-ice', label: 'No Ice' },
-    { id: 'hot', label: 'Panas (Hot)' },
+    { id: 'normal-ice', label: 'Es Normal' },
+    { id: 'less-ice', label: 'Sedikit Es' },
+    { id: 'no-ice', label: 'Tanpa Es' },
+    { id: 'hot', label: 'Panas' },
   ],
   sugar: [
-    { id: 'normal-sugar', label: 'Normal Sugar (100%)' },
-    { id: 'less-sugar', label: 'Less Sugar (50%)' },
-    { id: 'no-sugar', label: 'No Sugar (0%)' },
+    { id: 'normal-sugar', label: 'Normal (100%)' },
+    { id: 'less-sugar', label: 'Sedikit (50%)' },
+    { id: 'no-sugar', label: 'Tanpa Gula (0%)' },
   ],
   toppings: [
-    { id: 'extra-shot', label: 'Extra Espresso Shot', priceDelta: 5000 },
-    { id: 'oat-milk', label: 'Ganti Oat Milk', priceDelta: 7000 },
-    { id: 'grass-jelly', label: 'Grass Jelly', priceDelta: 4000 },
-    { id: 'caramel-sauce', label: 'Caramel Sauce', priceDelta: 4000 },
+    { id: 'extra-shot', label: 'Ekstra Espresso', priceDelta: 5000 },
+    { id: 'oat-milk', label: 'Ganti Susu Oat', priceDelta: 7000 },
+    { id: 'grass-jelly', label: 'Cincau (Grass Jelly)', priceDelta: 4000 },
+    { id: 'caramel-sauce', label: 'Saus Karamel', priceDelta: 4000 },
   ],
 }
 
@@ -287,10 +287,10 @@ export const DEFAULT_REGULAR_ORDERS = [
     menuId: 'kopi-kenangan-mantan',
     name: 'Kopi Kenangan Mantan',
     image: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=400&q=80',
-    size: 'Large (L)',
-    ice: 'Less Ice',
-    sugar: 'Less Sugar (50%)',
-    toppings: ['Extra Espresso Shot', 'Ganti Oat Milk'],
+    size: 'Large (480 ml)',
+    ice: 'Sedikit Es',
+    sugar: 'Sedikit (50%)',
+    toppings: ['Ekstra Espresso', 'Ganti Susu Oat'],
     unitPrice: 36000,
     notes: 'Susu jangan terlalu penuh',
   },
@@ -308,7 +308,7 @@ export const INITIAL_HISTORY = [
         menuId: 'kopi-kenangan-mantan',
         name: 'Kopi Kenangan Mantan',
         qty: 1,
-        summary: 'Regular (R) • Less Ice • Less Sugar (50%)',
+        summary: 'Regular (360 ml) • Sedikit Es • Sedikit (50%)',
         unitPrice: 19000,
       },
     ],
@@ -327,7 +327,7 @@ export const INITIAL_HISTORY = [
         menuId: 'kopi-kenangan-mantan',
         name: 'Kopi Kenangan Mantan',
         qty: 1,
-        summary: 'Large (L) • Less Ice • Less Sugar (50%) • Extra Espresso Shot, Ganti Oat Milk',
+        summary: 'Large (480 ml) • Sedikit Es • Sedikit (50%) • Ekstra Espresso, Ganti Susu Oat',
         unitPrice: 36000,
       },
     ],
@@ -356,4 +356,30 @@ export function calculateVoucherDiscount(voucher, subtotal, serviceType) {
     return Math.min(Math.round((subtotal * voucher.value) / 100), voucher.maxDiscount)
   }
   return Math.min(voucher.value, subtotal)
+}
+
+export function getVoucherStatus(voucher, subtotal, serviceType, cartCount = 0) {
+  if (!voucher) return { eligible: false, saving: 0, reason: null, isPreSelected: false }
+  if (cartCount === 0) {
+    return { eligible: true, saving: 0, reason: null, isPreSelected: true }
+  }
+  if (voucher.serviceType !== 'all' && voucher.serviceType !== serviceType) {
+    return {
+      eligible: false,
+      saving: 0,
+      reason: `Khusus layanan ${voucher.serviceType === 'pickup' ? 'Pick-up' : 'Delivery'}`,
+      isPreSelected: false,
+    }
+  }
+  if (subtotal < voucher.minSpend) {
+    const needMore = Math.max(0, voucher.minSpend - subtotal)
+    return {
+      eligible: false,
+      saving: 0,
+      reason: `Tambah ${formatRp(needMore)} lagi`,
+      isPreSelected: false,
+    }
+  }
+  const saving = calculateVoucherDiscount(voucher, subtotal, serviceType)
+  return { eligible: saving > 0, saving, reason: null, isPreSelected: false }
 }
